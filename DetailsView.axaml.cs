@@ -8,9 +8,14 @@ public partial class DetailsView : UserControl
 {
     private readonly Action _onBack;
 
-    public DetailsView(CatalogEntry entry, Action onBack)
+    public DetailsView()
     {
         InitializeComponent();
+        _onBack = () => { };
+    }
+
+    public DetailsView(CatalogEntry entry, Action onBack) : this()
+    {
         _onBack = onBack;
 
         TitleValueText.Text = entry.Title;

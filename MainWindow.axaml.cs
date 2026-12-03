@@ -84,7 +84,7 @@ public partial class MainWindow : Window
 
     private void OnAddClick(object? sender, RoutedEventArgs e)
     {
-        InfoText.Text = "Ekran dodawania nie został jeszcze dodany.";
+        ShowScreen(new AddItemView(ShowListScreen));
     }
 }
 
