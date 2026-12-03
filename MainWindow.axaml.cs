@@ -86,6 +86,12 @@ public partial class MainWindow : Window
     {
         ShowScreen(new AddItemView(ShowListScreen));
     }
+
+    private void OnCountClick(object? sender, RoutedEventArgs e)
+    {
+        var lines = File.ReadAllLines("dane/pozycje.txt");
+        CountText.Text = $"Pozycji w pliku: {lines.Length}";
+    }
 }
 
 public sealed record CatalogEntry(string Title, string Year, string Rating);

@@ -14,7 +14,9 @@
             <StackPanel Orientation="Horizontal" Spacing="10">
                 <Button Name="DetailsButton" Content="Szczegóły" Click="OnDetailsClick" />
                 <Button Name="AddButton" Content="Dodaj pozycję" Click="OnAddClick" />
+                <Button Click="OnCountClick">Policz</Button>
             </StackPanel>
+            <TextBlock Name="CountText" />
             <TextBlock Name="InfoText" Foreground="IndianRed" />
         </StackPanel>
 
