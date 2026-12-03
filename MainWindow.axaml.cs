@@ -54,9 +54,32 @@ public partial class MainWindow : Window
         return $"{entry.Title} ({entry.Year}) — ocena: {entry.Rating}/10";
     }
 
+    private void ShowScreen(UserControl screen)
+    {
+        InfoText.Text = string.Empty;
+        ActiveScreenHost.Content = screen;
+        ActiveScreenHost.IsVisible = true;
+        ListScreen.IsVisible = false;
+    }
+
+    private void ShowListScreen()
+    {
+        ActiveScreenHost.Content = null;
+        ActiveScreenHost.IsVisible = false;
+        ListScreen.IsVisible = true;
+        LoadEntries();
+    }
+
     private void OnDetailsClick(object? sender, RoutedEventArgs e)
     {
-        InfoText.Text = "Ekran szczegółów nie został jeszcze dodany.";
+        int index = ItemsList.SelectedIndex;
+        if (index < 0 || index >= _entries.Count)
+        {
+            InfoText.Text = "Wybierz pozycję z listy, aby zobaczyć szczegóły.";
+            return;
+        }
+
+        ShowScreen(new DetailsView(_entries[index], ShowListScreen));
     }
 
     private void OnAddClick(object? sender, RoutedEventArgs e)

@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="katalog.DetailsView">
+    <StackPanel Spacing="14">
+        <TextBlock Text="Szczegóły pozycji" FontSize="24" FontWeight="Bold" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Tytuł:" FontWeight="SemiBold" />
+            <TextBlock Name="TitleValueText" FontSize="18" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Rok wydania:" FontWeight="SemiBold" />
+            <TextBlock Name="YearValueText" FontSize="16" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Ocena:" FontWeight="SemiBold" />
+            <TextBlock Name="RatingValueText" FontSize="16" />
+        </StackPanel>
+
+        <Button Name="BackButton"
+                Content="Wróć do listy"
+                Click="OnBackClick"
+                HorizontalAlignment="Left"
+                Margin="0,12,0,0" />
+    </StackPanel>
+</UserControl>
